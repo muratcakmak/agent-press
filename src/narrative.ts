@@ -85,18 +85,8 @@ function runOpenRouter(prompt: string): string {
 
 const AI_CLIS: AiCli[] = [
   {
-    id: 'claude-opus',
-    name: 'Claude Code (Opus)',
-    check: () => cliExists('claude', ['--version']),
-    run: (prompt: string) => {
-      const model = (globalThis as any).__MODEL;
-      const args = model ? ['-p', '--model', model] : ['-p'];
-      return execFileSync('claude', args, { ...EXEC_OPTS, input: prompt });
-    },
-  },
-  {
-    id: 'claude-sonnet',
-    name: 'Claude Code (Sonnet)',
+    id: 'claude',
+    name: 'Claude Code',
     check: () => cliExists('claude', ['--version']),
     run: (prompt: string) => {
       const model = (globalThis as any).__MODEL || 'claude-sonnet-4-6';

@@ -6,6 +6,7 @@ import os from 'os';
 import { generateReport } from './report-data.js';
 import { generateHtml } from './report-html.js';
 import type { CliOpts, RangeType } from './types.js';
+import { maybePromptGithubStar } from './star-prompt.js';
 
 const REPORTS_DIR = path.join(os.homedir(), '.agent-press', 'reports');
 
@@ -35,7 +36,7 @@ if (args.includes('--help') || args.includes('-h')) {
     --last-week        Previous Monday–Sunday
     --month            Last calendar month
     --provider ID      AI provider for narratives (default: tries all)
-                       claude-opus, claude-sonnet, codex, gemini, opencode, openrouter
+                       claude, codex, gemini, opencode, openrouter
     --model NAME       Model to use (for openrouter or claude providers)
     --verbose, -v      Show detailed logs (prompt, response, git, timing)
     --help, -h         Show this help
@@ -45,7 +46,7 @@ if (args.includes('--help') || args.includes('-h')) {
     agent-press 2026-03-20                   Specific date
     agent-press --week --provider opencode   Weekly report via OpenCode
     agent-press --provider openrouter --model google/gemini-2.5-flash:free
-    agent-press --provider claude-sonnet --model claude-sonnet-4-6 -v
+    agent-press --provider claude --model claude-sonnet-4-6 -v
 
   Reports saved to ~/.agent-press/reports/
   AI narratives via: claude, codex, gemini, opencode CLI, or OpenRouter API
@@ -141,6 +142,8 @@ const opts = parseOpts();
 console.log('');
 console.log(`  ✦ The Agent Press — ${opts.label}`);
 console.log('');
+
+await maybePromptGithubStar();
 
 try {
   console.log('  Scanning editors...');

@@ -29,11 +29,11 @@ agent-press --month             # last calendar month
 ```bash
 agent-press --provider opencode              # use OpenCode directly
 agent-press --provider openrouter            # use OpenRouter API
-agent-press --provider claude-sonnet         # use Claude Sonnet
+agent-press --provider claude                # use Claude Code
 agent-press --provider openrouter --model google/gemini-2.5-flash:free  # free model
 ```
 
-Available providers: `claude-opus`, `claude-sonnet`, `codex`, `gemini`, `opencode`, `openrouter`
+Available providers: `claude`, `codex`, `gemini`, `opencode`, `openrouter`
 
 By default, agent-press tries all available providers in order until one succeeds.
 
@@ -76,12 +76,11 @@ Reads session data directly from local storage — no API keys, no cloud, no set
 
 agent-press uses AI to generate the narratives. It cascades through providers in order, skipping any that return empty or fail:
 
-1. **Claude Code (Opus)** — `claude -p`
-2. **Claude Code (Sonnet)** — `claude -p --model claude-sonnet-4-6`
-3. **Codex** — `codex exec`
-4. **Gemini CLI** — `gemini -p`
-5. **OpenCode** — `opencode run`
-6. **OpenRouter** — direct API call (requires `OPENROUTER_API_KEY`)
+1. **Claude Code** — `claude -p --model claude-sonnet-4-6`
+2. **Codex** — `codex exec`
+3. **Gemini CLI** — `gemini -p`
+4. **OpenCode** — `opencode run`
+5. **OpenRouter** — direct API call (requires `OPENROUTER_API_KEY`)
 
 Use `--provider` to skip the cascade and pick one directly.
 

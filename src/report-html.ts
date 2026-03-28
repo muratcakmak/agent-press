@@ -19,9 +19,9 @@ function hourlyAriaLabel(hourly: number[]): string {
 }
 
 const MASTHEAD: Record<RangeType, { title: string; tagline: string }> = {
-  day:   { title: 'The Agent Press',  tagline: '"All the Code That\'s Fit to Ship"' },
-  week:  { title: 'The Agent Press',  tagline: '"Your Week in Code, Front to Back"' },
-  month: { title: 'The Agent Press',  tagline: '"A Month of Code in Review"' },
+  day: { title: 'The Agent Press', tagline: '"All the Code That\'s Fit to Ship"' },
+  week: { title: 'The Agent Press', tagline: '"Your Week in Code, Front to Back"' },
+  month: { title: 'The Agent Press', tagline: '"A Month of Code in Review"' },
 };
 
 export function generateHtml(data: ReportData): string {
@@ -187,7 +187,18 @@ export function generateHtml(data: ReportData): string {
     margin-bottom: 0.6rem;
     padding-bottom: 0.3rem;
     border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
   }
+  .byline {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--fg-dim);
+  }
+  .byline a { color: var(--fg-dim); text-decoration: none; }
+  .byline a:hover { color: var(--fg); text-decoration: underline; }
   .article-body {
     font-family: var(--body);
     font-size: var(--text-base);
@@ -239,7 +250,6 @@ export function generateHtml(data: ReportData): string {
     font-family: var(--body);
     font-size: 0.9375rem;
     line-height: 1.7;
-    color: var(--fg-muted);
   }
 
   /* ── Data aside ── */
@@ -463,7 +473,7 @@ function renderContent(data: ReportData, hourlyMax: number): string {
     <!-- Lead Story -->
     ${n.leadStory ? `
     <article class="article lead-story">
-      <h3>Lead Story</h3>
+      <h3><span>Lead Story</span><span class="byline">prompted by <a href="https://x.com/omc345" target="_blank" rel="noopener">@omc345</a></span></h3>
       <div class="article-body">
         ${narrativeParagraphs(n.leadStory)}
       </div>
@@ -474,11 +484,11 @@ function renderContent(data: ReportData, hourlyMax: number): string {
       <div class="data-aside-label">Daily Breakdown</div>
       <div class="daily-chart" aria-hidden="true">
         ${dailyBreakdown.map(d => {
-          const h = Math.max((d.count / dailyMax) * 100, d.count > 0 ? 8 : 2);
-          const intensity = d.count / dailyMax;
-          const color = intensity > 0.75 ? 'var(--chart-high)' : intensity > 0.5 ? 'var(--chart-med)' : intensity > 0.25 ? 'var(--chart-low)' : 'var(--chart-min)';
-          return `<div class="daily-bar-wrap"><div class="daily-bar-val">${d.count || ''}</div><div style="width:100%;height:${h}%;background:${color};min-height:2px"></div><div class="daily-bar-label">${esc(d.day)}</div></div>`;
-        }).join('')}
+    const h = Math.max((d.count / dailyMax) * 100, d.count > 0 ? 8 : 2);
+    const intensity = d.count / dailyMax;
+    const color = intensity > 0.75 ? 'var(--chart-high)' : intensity > 0.5 ? 'var(--chart-med)' : intensity > 0.25 ? 'var(--chart-low)' : 'var(--chart-min)';
+    return `<div class="daily-bar-wrap"><div class="daily-bar-val">${d.count || ''}</div><div style="width:100%;height:${h}%;background:${color};min-height:2px"></div><div class="daily-bar-label">${esc(d.day)}</div></div>`;
+  }).join('')}
       </div>
     </div>` : ''}
 
@@ -490,14 +500,14 @@ function renderContent(data: ReportData, hourlyMax: number): string {
       <h3>Project Spotlights</h3>
       <div class="spotlights">
         ${n.projectSpotlights.map(s => {
-          const pb = projectBeat.find(p => p.name === s.project);
-          return `
+    const pb = projectBeat.find(p => p.name === s.project);
+    return `
         <div class="spotlight">
           <h4>${esc(s.project)}</h4>
           <div class="spotlight-meta">${pb ? `${pb.count} sessions` : ''}</div>
           <div class="spotlight-body">${esc(s.narrative)}</div>
         </div>`;
-        }).join('')}
+  }).join('')}
       </div>
     </article>` : ''}
 
@@ -515,11 +525,11 @@ function renderContent(data: ReportData, hourlyMax: number): string {
           <div class="data-aside-label">Peak Hours</div>
           <div class="hourly-chart" aria-hidden="true">
             ${weatherReport.hourly.map((v, i) => {
-              const h = Math.max((v / hourlyMax) * 100, v > 0 ? 5 : 1);
-              const intensity = v / hourlyMax;
-              const color = intensity > 0.75 ? 'var(--chart-high)' : intensity > 0.5 ? 'var(--chart-med)' : intensity > 0.25 ? 'var(--chart-low)' : 'var(--chart-min)';
-              return `<div class="hourly-bar" style="height:${h}%;background:${color}" title="${i}:00 — ${v} sessions"></div>`;
-            }).join('')}
+    const h = Math.max((v / hourlyMax) * 100, v > 0 ? 5 : 1);
+    const intensity = v / hourlyMax;
+    const color = intensity > 0.75 ? 'var(--chart-high)' : intensity > 0.5 ? 'var(--chart-med)' : intensity > 0.25 ? 'var(--chart-low)' : 'var(--chart-min)';
+    return `<div class="hourly-bar" style="height:${h}%;background:${color}" title="${i}:00 — ${v} sessions"></div>`;
+  }).join('')}
           </div>
           <div class="hourly-labels" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
         </div>

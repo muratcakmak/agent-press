@@ -472,7 +472,7 @@ function synthesizeWorkFromCommits(commitMsgs: string[]): string | null {
 
 function fallbackNarratives(data: ReportData): NarrativesOutput {
   const { frontPage, editorRoundup, projectBeat, weatherReport, sports, rangeType, markets, taskStories, context: ctx } = data;
-  const periodWord = rangeType === 'day' ? 'day' : rangeType === 'week' ? 'week' : 'month';
+  const periodWord = rangeType === 'day' ? 'day' : rangeType === 'week' ? 'week' : rangeType === 'year' ? 'year' : 'month';
   const topEditor = editorRoundup[0];
   const topProject = projectBeat[0];
   const secondProject = projectBeat[1];

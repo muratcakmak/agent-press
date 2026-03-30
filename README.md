@@ -23,6 +23,8 @@ agent-press 2026-03-24          # specific date
 agent-press --week              # last 7 days
 agent-press --last-week         # previous Mon–Sun
 agent-press --month             # last calendar month
+agent-press --year              # this year so far
+agent-press --last-year         # previous calendar year
 ```
 
 ### Pick Your AI Provider

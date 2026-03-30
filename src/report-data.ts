@@ -253,7 +253,7 @@ function generateHeadline(
   rangeType: RangeType,
   rangeDays: number,
 ): Headline {
-  const suffix: string = rangeType === 'week' ? ' This Week' : rangeType === 'month' ? ' This Month' : '';
+  const suffix: string = rangeType === 'week' ? ' This Week' : rangeType === 'month' ? ' This Month' : rangeType === 'year' ? ' This Year' : '';
 
   if (count === 0) {
     if (rangeType === 'day') return { text: 'REST DAY', subtitle: 'The Machines Take a Well-Deserved Break', type: 'zero' };

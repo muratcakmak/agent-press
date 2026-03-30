@@ -36,6 +36,8 @@ if (args.includes('--help') || args.includes('-h')) {
     --week             Last 7 days
     --last-week        Previous Monday–Sunday
     --month            Last calendar month
+    --year             This year so far
+    --last-year        Previous calendar year
     --provider ID      AI provider for narratives (default: tries all)
                        claude, codex, gemini, opencode, openrouter
     --model NAME       Model to use (for openrouter or claude providers)
@@ -142,6 +144,33 @@ function parseOpts(): CliOpts {
       rangeType: 'month',
       label: monthLabel,
       filename: `monthly-agent-${monthSlug}.html`,
+    };
+  }
+
+  if (args.includes('--year')) {
+    const todayDate = new Date(today + 'T00:00:00');
+    const jan1 = new Date(todayDate.getFullYear(), 0, 1);
+    const yearLabel = `${todayDate.getFullYear()} Year to Date`;
+    return {
+      dateFrom: jan1.getTime(),
+      dateTo: new Date(today + 'T23:59:59.999').getTime(),
+      rangeType: 'year',
+      label: yearLabel,
+      filename: `yearly-agent-${todayDate.getFullYear()}.html`,
+    };
+  }
+
+  if (args.includes('--last-year')) {
+    const todayDate = new Date(today + 'T00:00:00');
+    const prevYear = todayDate.getFullYear() - 1;
+    const jan1 = new Date(prevYear, 0, 1);
+    const dec31 = new Date(prevYear, 11, 31);
+    return {
+      dateFrom: jan1.getTime(),
+      dateTo: new Date(toLocalDateStr(dec31) + 'T23:59:59.999').getTime(),
+      rangeType: 'year',
+      label: `${prevYear}`,
+      filename: `yearly-agent-${prevYear}.html`,
     };
   }
 

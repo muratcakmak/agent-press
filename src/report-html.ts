@@ -22,6 +22,7 @@ const MASTHEAD: Record<RangeType, { title: string; tagline: string }> = {
   day: { title: 'The Agent Press', tagline: '"All the Code That\'s Fit to Ship"' },
   week: { title: 'The Agent Press', tagline: '"Your Week in Code, Front to Back"' },
   month: { title: 'The Agent Press', tagline: '"A Month of Code in Review"' },
+  year: { title: 'The Agent Press', tagline: '"A Year of Code, Cover to Cover"' },
 };
 
 export function generateHtml(data: ReportData): string {

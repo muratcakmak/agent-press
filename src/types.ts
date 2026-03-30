@@ -1,4 +1,4 @@
-export type RangeType = 'day' | 'week' | 'month';
+export type RangeType = 'day' | 'week' | 'month' | 'year';
 export type EditorSource = 'claude-code' | 'cursor' | 'opencode' | 'antigravity';
 export type HeadlineType = 'zero' | 'record' | 'monthly-record' | 'surge' | 'above-average' | 'below-average' | 'singular' | 'normal';
 

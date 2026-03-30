@@ -32,6 +32,7 @@ if (args.includes('--help') || args.includes('-h')) {
   Options:
     (no args)          Yesterday's report (default)
     YYYY-MM-DD         Report for a specific date
+    --today            Today's report
     --week             Last 7 days
     --last-week        Previous Monday–Sunday
     --month            Last calendar month
@@ -43,6 +44,7 @@ if (args.includes('--help') || args.includes('-h')) {
 
   Examples:
     agent-press                              Yesterday's report
+    agent-press --today                      Today's report
     agent-press 2026-03-20                   Specific date
     agent-press --week --provider opencode   Weekly report via OpenCode
     agent-press --provider openrouter --model google/gemini-2.5-flash:free
@@ -64,12 +66,30 @@ function localYesterday(): string {
   return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
 }
 
+function localToday(): string {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+}
+
 function toLocalDateStr(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 function parseOpts(): CliOpts {
   const today = localYesterday();
+
+  if (args.includes('--today')) {
+    const dayStr = localToday();
+    const date = new Date(dayStr + 'T00:00:00');
+    const dateFormatted = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    return {
+      dateFrom: new Date(dayStr + 'T00:00:00').getTime(),
+      dateTo: new Date(dayStr + 'T23:59:59.999').getTime(),
+      rangeType: 'day',
+      label: dateFormatted,
+      filename: `daily-agent-${dayStr}.html`,
+    };
+  }
 
   if (args.includes('--week')) {
     const end = new Date(today + 'T23:59:59.999');

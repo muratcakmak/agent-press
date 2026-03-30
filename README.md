@@ -18,6 +18,7 @@ npm install -g agent-press
 
 ```bash
 agent-press                     # yesterday's report (default)
+agent-press --today             # today's report
 agent-press 2026-03-24          # specific date
 agent-press --week              # last 7 days
 agent-press --last-week         # previous Mon–Sun

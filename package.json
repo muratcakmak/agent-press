@@ -34,8 +34,11 @@
     "url": "git+https://github.com/muratcakmak/agent-press.git"
   },
   "homepage": "https://github.com/muratcakmak/agent-press",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "better-sqlite3": "^11.0.0",
+    "better-sqlite3": "^13.2.0",
     "open": "^10.0.0"
   },
   "devDependencies": {

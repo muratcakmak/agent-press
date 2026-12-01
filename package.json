@@ -12,7 +12,8 @@
   "scripts": {
     "build": "tsgo && cp src/pricing.json dist/pricing.json",
     "prepublishOnly": "npm run build",
-    "release": "bun scripts/release.ts"
+    "release": "bun scripts/release.ts",
+    "pricing": "bun scripts/update-pricing.ts"
   },
   "keywords": [
     "ai",

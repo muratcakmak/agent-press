@@ -1,6 +1,6 @@
 {
   "name": "agent-press",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "Newspaper-style daily reports for your AI coding sessions. Reads from Claude Code, Cursor, OpenCode, and Antigravity.",
   "type": "module",
   "bin": {

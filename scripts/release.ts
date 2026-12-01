@@ -15,6 +15,6 @@ const run = (cmd: string) => execSync(cmd, { stdio: "inherit", cwd: join(import.
 run(`git add package.json`);
 run(`git commit -m "v${pkg.version}"`);
 run(`git tag v${pkg.version}`);
-run(`npm publish`);
+run(`git push origin HEAD v${pkg.version}`); // tag push triggers .github/workflows/release.yml, which publishes
 
-console.log(`Published v${pkg.version}`);
+console.log(`Pushed v${pkg.version}; GitHub Actions publishes it to npm`);
